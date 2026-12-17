@@ -1,0 +1,20 @@
+{
+  "dependencies": {
+    "@forge/api": "^8.6.1",
+    "@forge/bridge": "^7.0.0",
+    "@forge/react": "^12.0.0",
+    "@forge/resolver": "^2.0.0",
+    "react": "^18.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "name": "baton-forge",
+  "version": "1.0.0",
+  "description": "Baton - handover briefs with context for Jira, built on Atlassian Forge",
+  "scripts": {
+    "test": "esbuild tests/analysis.test.js --bundle --platform=node --format=cjs --outfile=.test-build/analysis.test.cjs --log-level=error && node --test .test-build/analysis.test.cjs",
+    "seed": "python3 tools/seed-demo.py"
+  },
+  "license": "MIT"
+}

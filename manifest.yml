@@ -1,0 +1,145 @@
+modules:
+  # ---------------------------------------------------------------------------
+  # Jira surfaces
+  # ---------------------------------------------------------------------------
+  # The global page is the product home: pick a person, get a handover brief.
+  jira:globalPage:
+    - key: baton-global-page
+      resource: global-page
+      resolver:
+        function: resolver
+      render: native
+      title: Baton
+  # The issue panel puts the same analysis in front of a judge (or a teammate
+  # taking over) on any single issue, with zero setup.
+  jira:issuePanel:
+    - key: baton-issue-panel
+      resource: issue-panel
+      resolver:
+        function: resolver
+      render: native
+      title: Baton
+      icon: resource:assets;icons/baton.svg
+
+  # ---------------------------------------------------------------------------
+  # Bonus: Best Agents (Rovo / assignable agents)
+  # ---------------------------------------------------------------------------
+  rovo:agent:
+    - key: baton-handover-agent
+      name: Baton Handover
+      description: >-
+        Turns Jira work into an evidence-based handover brief: what is in flight,
+        what has been decided, what is blocked, and what to do first.
+      icon: resource:assets;icons/baton.svg
+      prompt: resource:assets;prompts/agent-prompt.md
+      conversationStarters:
+        - Draft a handover brief for my work
+        - What should I know before taking over the oldest in-progress issue?
+        - Which of my issues have coverage gaps?
+      actions:
+        - baton-build-brief
+        - baton-issue-context
+        - baton-coverage-gaps
+
+  # ---------------------------------------------------------------------------
+  # Bonus: Best app with Atlassian MCP
+  # ---------------------------------------------------------------------------
+  rovo:mcp:
+    - key: baton-mcp
+      name: Baton Handover
+      tools:
+        - baton-build-brief
+        - baton-issue-context
+        - baton-coverage-gaps
+
+  # ---------------------------------------------------------------------------
+  # Actions shared by the Rovo agent and the MCP server
+  # ---------------------------------------------------------------------------
+  action:
+    - key: baton-build-brief
+      name: Build handover brief
+      function: buildBriefAction
+      actionVerb: GET
+      description: >-
+        Build a Markdown handover brief for a person's open Jira work. Use when
+        someone is going on leave or taking work over. Empty assignee = current user.
+      inputs:
+        assignee:
+          title: Assignee
+          type: string
+          required: false
+          description: Display name or email of the person handing work over.
+        staleDays:
+          title: Stale after (days)
+          type: integer
+          required: false
+          description: Days without an update before work counts as stale. Defaults to 7.
+    - key: baton-issue-context
+      name: Get issue context
+      function: issueContextAction
+      actionVerb: GET
+      description: >-
+        Return a Markdown context report for one Jira issue: decisions recorded in
+        its comments, unanswered questions, blockers and who knows the issue.
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: true
+          description: The issue to read context for, for example PROJ-123.
+    - key: baton-coverage-gaps
+      name: List coverage gaps
+      function: coverageGapsAction
+      actionVerb: GET
+      description: >-
+        List the open issues of a person that would be risky to hand over: no due
+        date, stale activity, blocked links or no recorded decision. Returns Markdown.
+      inputs:
+        assignee:
+          title: Assignee
+          type: string
+          required: false
+          description: Display name or email of the person. Empty = current user.
+
+  function:
+    - key: resolver
+      handler: index.resolver
+    - key: buildBriefAction
+      handler: index.buildBriefAction
+    - key: issueContextAction
+      handler: index.issueContextAction
+    - key: coverageGapsAction
+      handler: index.coverageGapsAction
+
+resources:
+  # UI Kit surfaces are single entry files.
+  - key: global-page
+    path: src/frontend/main-ui-kit/jira-global-page.jsx
+  - key: issue-panel
+    path: src/frontend/main-ui-kit/jira-issue-panel.jsx
+  # Non-code assets (agent icon, agent prompt) stay in their own resource.
+  - key: assets
+    path: src/frontend/main-ui-kit/assets
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - storage:app
+
+app:
+  # Discovery metadata for the Rovo agent and MCP tools (required with rovo:mcp).
+  rovo:
+    tag: baton
+    description: Handover briefs built from real Jira context
+    keywords:
+      - handover
+      - brief
+      - decisions
+      - coverage
+  runtime:
+    name: nodejs26.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/acdc68bf-c5ff-4f1e-aedd-9fa884eabe70
