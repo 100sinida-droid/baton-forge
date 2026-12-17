@@ -99,10 +99,13 @@ Atlassian Administration.
 
 ## Try it
 
-1. Open the installation link from the Devpost submission (or install from the
-   Marketplace listing).
-2. In Jira, open **Apps → Baton**.
-3. Keep the person picker on yourself and press **Build handover brief**.
+**One-click install link (Jira site admin required):**
+[Install Baton on your Jira site](https://developer.atlassian.com/console/install/acdc68bf-c5ff-4f1e-aedd-9fa884eabe70?signature=AYABeBJorYDzxvELkySiZvC2KIcAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBlTijy%2F3EwsWVvsLwzrNB%2FgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLNYRnQAbD%2B%2Fx%2B2dMgIBEIA7rjzYxLRwcmCJE6eFL3qOlHuNSqeLeC9viHhV8SBnfeZzc3c7yAdY4Lcce6N5VIQaVOAZtYNTdVojkDcAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgH4hIOGsKIeHTp72TmTiJhzAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMseqT96KXPI7vAPq7AgEQgDt2pVJFTtwbwW%2FnyRLnlKnWERaTiYJLhDvYoqDEn16Y6AGQwiEzRJbIKUngTuCIDlgr8vljDljGm3ao%2BQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAc8G0CFmN%2FFvsXvdJeLigZkAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAztFolamSoQEu3gWb4CARCAO3X3JSMnaMNMmfCsLy%2F4T0xlhsAYkkUa1KixJvKHXfontJsEWZSBJWMF26m0Q%2BZl9VqXpv2KXat4BOE6AgAAAAAMAAAQAAAAAAAAAAAAAAAAAN7D%2FCMwMncz%2FwAqTzSlOdb%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADI6DN3qL1eNFZYifMZuPewj%2Brnc9paUsptCwN%2FBkhZ2AZ3vKvISTIoXh6EsGguCN9x9dhqYWo3KGrRHwQY737Q7mQY%3D&product=jira)
+
+1. Open the install link above (a Jira site admin has to approve the install),
+   or install from the Marketplace listing once it is published.
+2. In Jira, open **Apps → Baton**, keep the person picker on yourself and press
+   **Build handover brief**.
 
 No configuration, no API keys, no external services. If the person has no open
 issues, Baton says so instead of inventing work.
